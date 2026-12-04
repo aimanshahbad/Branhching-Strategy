@@ -1,5 +1,5 @@
 Application: Payment-Service
 Version: 1.0.0
 Environment: Development
-Feature: Initial payment service
-Status: Stable
+Feature: Login functionality
+Status: Development
