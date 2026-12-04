@@ -9,6 +9,7 @@ on:
   push:
     branches:
       - main
+      - 'feature/**'
     tags:
       - 'v*'
 
@@ -31,18 +32,30 @@ on:
 jobs:
 
   feature-validation:
-    if: github.event_name == 'pull_request'
+    if: |
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'push' &&
+       startsWith(github.ref, 'refs/heads/feature/'))
+
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Validate application
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
         run: |
-          echo "Feature branch validation"
-          echo "Target branch: main"
-          cat version.txt
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run Pytest
+        run: |
+          python -m pytest -v
 
   dev-deployment:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
