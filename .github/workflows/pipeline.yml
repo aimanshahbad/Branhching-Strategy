@@ -43,6 +43,7 @@ jobs:
           echo "Feature branch validation"
           echo "Target branch: main"
           cat version.txt
+          ls -lrth
 
   dev-deployment:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -61,6 +62,7 @@ jobs:
           echo "=========================="
           cat version.txt
           echo "DEV deployment simulation successful"
+          ls -lrth
 
   production-release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
@@ -82,6 +84,7 @@ jobs:
           echo "=========================="
           cat version.txt
           echo "Production release simulation successful"
+          ls -lrth
 
   manual-promotion:
     if: github.event_name == 'workflow_dispatch'
@@ -116,5 +119,6 @@ jobs:
           echo "=========================="
 
           cat version.txt
+          ls -lrth
 
           echo "Promotion simulation successful"
