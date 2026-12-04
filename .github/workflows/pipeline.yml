@@ -53,9 +53,25 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
 
-      - name: Run Pytest
+      - name: Run Pytest with Coverage
         run: |
-          python -m pytest -v
+          python -m pytest \
+            --cov=app \
+            --cov-config=.coveragerc \
+            --cov-report=term-missing \
+            --cov-report=xml:coverage.xml \
+            --cov-report=html:htmlcov \
+            -v
+            
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-coverage-report
+          path: htmlcov/
+          if-no-files-found: warn
+          retention-days: 7
+      
 
   dev-deployment:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
