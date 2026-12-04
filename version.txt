@@ -2,4 +2,4 @@ Application: Payment-Service
 Version: 2.0.0
 Environment: Development
 Feature: Advanced payment processing
-Status: Development
+Status: V2 payment processing updated
