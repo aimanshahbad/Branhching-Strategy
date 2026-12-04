@@ -1,0 +1,120 @@
+
+name: Trunk Based Deployment POC
+
+on:
+  pull_request:
+    branches:
+      - main
+
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Select target environment
+        required: true
+        type: choice
+        options:
+          - QA
+          - UAT
+          - PROD
+
+      git_ref:
+        description: Commit SHA or release tag to promote
+        required: true
+        type: string
+
+jobs:
+
+  feature-validation:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Validate application
+        run: |
+          echo "Feature branch validation"
+          echo "Target branch: main"
+          cat version.txt
+
+  dev-deployment:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: DEV
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: DEV deployment simulation
+        run: |
+          echo "=========================="
+          echo "DEPLOYING TO DEV"
+          echo "Commit: $GITHUB_SHA"
+          echo "=========================="
+          cat version.txt
+          echo "DEV deployment simulation successful"
+
+  production-release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment: PROD
+
+    steps:
+      - name: Checkout release
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Production release simulation
+        run: |
+          echo "=========================="
+          echo "PRODUCTION RELEASE"
+          echo "Tag: $GITHUB_REF_NAME"
+          echo "Commit: $GITHUB_SHA"
+          echo "=========================="
+          cat version.txt
+          echo "Production release simulation successful"
+
+  manual-promotion:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    environment:
+      name: ${{ inputs.environment }}
+
+    steps:
+      - name: Checkout selected commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.git_ref }}
+          fetch-depth: 0
+
+      - name: Verify selected Git reference
+        env:
+          TARGET_REF: ${{ inputs.git_ref }}
+          TARGET_ENV: ${{ inputs.environment }}
+        run: |
+          echo "Selected environment: $TARGET_ENV"
+          echo "Selected Git reference: $TARGET_REF"
+
+          git log -1 --oneline
+
+      - name: Simulate environment promotion
+        run: |
+          echo "=========================="
+          echo "PROMOTING APPLICATION"
+          echo "Environment: ${{ inputs.environment }}"
+          echo "Commit: $(git rev-parse HEAD)"
+          echo "=========================="
+
+          cat version.txt
+
+          echo "Promotion simulation successful"
