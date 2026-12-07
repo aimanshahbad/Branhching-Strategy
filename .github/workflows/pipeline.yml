@@ -74,9 +74,14 @@ jobs:
             filesystem /pwd \
             --exclude-paths=/tmp/trufflehog-exclude.txt \
             --results=verified,unverified,unknown \
-            --no-verification \
-            --filter-entropy=2.0 \ 
+            --no-verification \ 
             --fail
+
+      - name: Check TruffleHog filesystem options
+        run: |
+          docker run --rm \
+            ghcr.io/trufflesecurity/trufflehog:latest \
+            filesystem --help
 
       - name: Set up Python
         uses: actions/setup-python@v5
