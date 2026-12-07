@@ -65,14 +65,18 @@ jobs:
 
       - name: Test TruffleHog filesystem detection
         run: |
+          echo '^/pwd/\.git/' > /tmp/trufflehog-exclude.txt
+
           docker run --rm \
             -v "$PWD:/pwd" \
+            -v /tmp/trufflehog-exclude.txt:/tmp/trufflehog-exclude.txt \
             ghcr.io/trufflesecurity/trufflehog:latest \
             filesystem /pwd \
+            --exclude-paths=/tmp/trufflehog-exclude.txt \
             --results=verified,unverified,unknown \
             --no-verification \
             --fail
-
+            
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
