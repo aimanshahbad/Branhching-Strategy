@@ -62,7 +62,7 @@ jobs:
             --cov-report=xml:coverage.xml \
             --cov-report=html:htmlcov \
             -v
-            
+
       - name: Upload coverage report
         if: always()
         uses: actions/upload-artifact@v4
@@ -71,6 +71,14 @@ jobs:
           path: htmlcov/
           if-no-files-found: warn
           retention-days: 7
+          
+      - name: SonarQube Cloud Scan
+        uses: SonarSource/sonarqube-scan-action@v7
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.qualitygate.wait=true
       
 
   dev-deployment:

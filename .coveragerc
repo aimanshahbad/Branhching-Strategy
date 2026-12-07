@@ -1,5 +1,6 @@
 [run]
 branch = True
+relative_files = True
 source = app
 omit =
     app/__main__.py
