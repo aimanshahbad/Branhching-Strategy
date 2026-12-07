@@ -74,7 +74,7 @@ jobs:
             filesystem /pwd \
             --exclude-paths=/tmp/trufflehog-exclude.txt \
             --results=verified,unverified,unknown \
-            --no-verification \ 
+            --no-verification \
             --fail
 
       - name: Check TruffleHog filesystem options
