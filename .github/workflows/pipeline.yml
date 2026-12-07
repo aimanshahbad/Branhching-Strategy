@@ -51,11 +51,17 @@ jobs:
         with:
           fetch-depth: 0
 
+
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
           languages: python
           queries: security-extended
+
+      - name: Scan repository for secrets
+        uses: trufflesecurity/trufflehog@main
+        with:
+          extra_args: --results=verified,unknown
 
       - name: Set up Python
         uses: actions/setup-python@v5
