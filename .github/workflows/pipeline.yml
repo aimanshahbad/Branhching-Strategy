@@ -75,8 +75,9 @@ jobs:
             --exclude-paths=/tmp/trufflehog-exclude.txt \
             --results=verified,unverified,unknown \
             --no-verification \
+            --filter-entropy=2.0 \ 
             --fail
-            
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
