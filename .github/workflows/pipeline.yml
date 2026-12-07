@@ -29,6 +29,12 @@ on:
         required: true
         type: string
 
+
+permissions:
+  contents: read
+  security-events: write
+
+
 jobs:
 
   feature-validation:
@@ -44,6 +50,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: python
+          queries: security-extended
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -81,6 +93,13 @@ jobs:
         with:
           args: >
             -Dsonar.qualitygate.wait=true
+        
+      
+        
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:python"
       
 
   dev-deployment:
