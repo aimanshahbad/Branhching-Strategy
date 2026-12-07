@@ -1,0 +1,6 @@
+detectors:
+  - name: MyTestSecret
+    keywords:
+      - MYPOCSECRET
+    regex:
+      token: 'MYPOCSECRET_[A-Za-z0-9]{32}'

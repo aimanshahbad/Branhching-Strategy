@@ -63,7 +63,7 @@ jobs:
         with:
           extra_args: --results=verified,unknown
 
-      - name: Test TruffleHog filesystem detection
+      - name: Test TruffleHog custom secret detection
         run: |
           echo '^/pwd/\.git/' > /tmp/trufflehog-exclude.txt
 
@@ -72,6 +72,7 @@ jobs:
             -v /tmp/trufflehog-exclude.txt:/tmp/trufflehog-exclude.txt \
             ghcr.io/trufflesecurity/trufflehog:latest \
             filesystem /pwd \
+            --config=/pwd/trufflehog-config.yaml \
             --exclude-paths=/tmp/trufflehog-exclude.txt \
             --results=verified,unverified,unknown \
             --no-verification \
