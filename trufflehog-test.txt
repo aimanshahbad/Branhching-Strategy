@@ -1,2 +1,1 @@
-AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
-AWS_SECRET_ACCESS_KEY=example-fake-secret-not-real
+github_pat_11AA22BB33CC44DD55EE_abcdefghijklmnopqrstuvwxyz1234567890
