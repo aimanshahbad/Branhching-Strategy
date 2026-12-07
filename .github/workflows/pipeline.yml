@@ -63,6 +63,16 @@ jobs:
         with:
           extra_args: --results=verified,unknown
 
+      - name: Test TruffleHog filesystem detection
+        run: |
+          docker run --rm \
+            -v "$PWD:/pwd" \
+            ghcr.io/trufflesecurity/trufflehog:latest \
+            filesystem /pwd \
+            --results=verified,unverified,unknown \
+            --no-verification \
+            --fail
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
